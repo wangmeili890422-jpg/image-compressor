@@ -12,7 +12,7 @@
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
-      --success: #10b981;
+      --success: #059669;
       --success-bg: #ecfdf5;
       --danger: #ef4444;
       --bg: #f5f7fb;
@@ -161,12 +161,23 @@
     /* 参数控制栏 */
     .controls-row {
       display: grid;
-      grid-template-columns: 1.25fr 1fr auto;
+      grid-template-columns: 1.2fr 1fr;
       gap: 18px;
       margin-top: 16px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .resize-row {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
     }
 
     @media (max-width: 760px) {
@@ -217,9 +228,9 @@
       gap: 6px;
     }
 
-    .format-btn {
+    .format-btn, .size-btn {
       flex: 1;
-      padding: 7px 8px;
+      padding: 7px 10px;
       border: 1.5px solid var(--border);
       background: #fff;
       border-radius: 9px;
@@ -232,10 +243,61 @@
       white-space: nowrap;
     }
 
-    .format-btn.active {
+    .format-btn.active, .size-btn.active {
       border-color: var(--primary);
       background: var(--primary-soft);
       color: var(--primary);
+    }
+
+    .resize-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .size-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      flex: initial;
+      padding: 6px 11px;
+    }
+
+    .custom-width-wrap {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0 8px;
+      height: 32px;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+
+    .custom-width-wrap.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .custom-width-wrap input {
+      width: 64px;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    .custom-width-wrap span {
+      font-size: 0.76rem;
+      color: var(--text-3);
     }
 
     .btn-clear-top {
@@ -251,8 +313,8 @@
       align-items: center;
       gap: 5px;
       height: 36px;
-      align-self: center;
       transition: all 0.15s;
+      flex-shrink: 0;
     }
 
     .btn-clear-top:hover:not(:disabled) {
@@ -266,12 +328,12 @@
       cursor: not-allowed;
     }
 
-    /* ================= 区域 2：图片列表与下载 ================= */
+    /* ================= 区域 2：图片列表与批量重命名/下载 ================= */
     .list-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -290,9 +352,9 @@
     .saved-quick-badge {
       background: var(--success-bg);
       color: var(--success);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 2px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 11px;
       border-radius: 999px;
     }
 
@@ -321,6 +383,68 @@
       opacity: 0.45;
       cursor: not-allowed;
       box-shadow: none;
+    }
+
+    /* 轻量批量重命名条 */
+    .rename-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rename-inputs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rename-inputs label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    .rename-input {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      background: #fff;
+      color: var(--text-1);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .rename-input:focus {
+      border-color: var(--primary);
+    }
+
+    .rename-input.prefix {
+      width: 170px;
+    }
+
+    .rename-input.start-num {
+      width: 64px;
+      text-align: center;
+    }
+
+    .rename-preview {
+      font-size: 0.78rem;
+      color: var(--text-2);
+    }
+
+    .rename-preview strong {
+      color: var(--primary);
+      font-weight: 600;
     }
 
     .file-list {
@@ -354,8 +478,8 @@
     }
 
     .thumb {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 8px;
       object-fit: cover;
       background-image: linear-gradient(45deg, #eee 25%, transparent 25%),
@@ -376,7 +500,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .file-sizes {
@@ -388,13 +512,27 @@
       flex-wrap: wrap;
     }
 
-    .ratio-tag {
-      background: var(--success-bg);
-      color: var(--success);
-      font-weight: 700;
+    .dim-tag {
+      background: #f1f5f9;
+      color: var(--text-2);
       padding: 1px 7px;
-      border-radius: 6px;
+      border-radius: 5px;
       font-size: 0.76rem;
+      font-weight: 500;
+    }
+
+    /* 突出醒目的压缩率大徽章 */
+    .ratio-tag {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      letter-spacing: 0.2px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.32);
+      display: inline-flex;
+      align-items: center;
     }
 
     .status-tag {
@@ -687,7 +825,7 @@
     }
 
     .compare-badge.left { left: 14px; }
-    .compare-badge.right { right: 14px; background: rgba(16, 185, 129, 0.92); }
+    .compare-badge.right { right: 14px; background: rgba(5, 150, 105, 0.94); }
 
     .modal-footer {
       padding: 11px 20px;
@@ -737,6 +875,7 @@
         <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" multiple hidden />
       </div>
 
+      <!-- 第一排：质量滑块 + 输出格式 -->
       <div class="controls-row">
         <div>
           <div class="ctrl-label">
@@ -756,12 +895,31 @@
           </div>
           <div class="ctrl-hint">需要透明背景请保留「保持原格式」</div>
         </div>
+      </div>
+
+      <!-- 第二排：尺寸限制（最大宽度） + 清空按钮 -->
+      <div class="resize-row">
+        <div class="resize-left">
+          <div class="ctrl-label" style="margin-bottom: 2px;">
+            <span>尺寸限制（最大宽度等比缩放，小图不拉伸）</span>
+          </div>
+          <div class="size-pills" id="sizeOptions">
+            <button type="button" class="size-btn active" data-width="0">原尺寸不缩放</button>
+            <button type="button" class="size-btn" data-width="1920">1920px 网页</button>
+            <button type="button" class="size-btn" data-width="1080">1080px 海报</button>
+            <button type="button" class="size-btn" data-width="750">750px 移动端</button>
+            <div class="custom-width-wrap" id="customWidthWrap">
+              <input type="number" id="customWidthInput" placeholder="自定义" min="50" max="8000" />
+              <span>px</span>
+            </div>
+          </div>
+        </div>
 
         <button type="button" class="btn-clear-top" id="clearBtn" disabled>🗑️ 清空全部</button>
       </div>
     </div>
 
-    <!-- 区域 2：图片列表与一键下载，拖入图片后紧贴顶部显示 -->
+    <!-- 区域 2：图片列表、批量重命名条与一键下载 -->
     <div class="card" id="listCard" style="display: none;">
       <div class="list-header">
         <div class="list-title-group">
@@ -770,6 +928,18 @@
         </div>
         <button type="button" class="btn-zip" id="downloadAllBtn" disabled>📦 下载全部（ZIP 压缩包）</button>
       </div>
+
+      <!-- 批量重命名条 -->
+      <div class="rename-bar">
+        <div class="rename-inputs">
+          <label for="renamePrefix">批量重命名：</label>
+          <input type="text" id="renamePrefix" class="rename-input prefix" placeholder="输入前缀（如：活动主图）" />
+          <label for="renameStart">起始序号：</label>
+          <input type="number" id="renameStart" class="rename-input start-num" value="1" min="1" max="9999" />
+        </div>
+        <div class="rename-preview" id="renamePreview">不填前缀则保留原始文件名</div>
+      </div>
+
       <div class="file-list" id="fileList"></div>
     </div>
 
@@ -850,6 +1020,7 @@
 
     let items = [];
     let selectedFormat = 'original';
+    let maxWidthLimit = 0; // 0 表示原尺寸不缩放
     let batchToken = 0;
 
     const dropZone = document.getElementById('dropZone');
@@ -860,12 +1031,19 @@
     const qualityDisplay = document.getElementById('qualityDisplay');
     const qualityHint = document.getElementById('qualityHint');
     const formatOptions = document.getElementById('formatOptions');
+    const sizeOptions = document.getElementById('sizeOptions');
+    const customWidthWrap = document.getElementById('customWidthWrap');
+    const customWidthInput = document.getElementById('customWidthInput');
     const clearBtn = document.getElementById('clearBtn');
 
     const listCard = document.getElementById('listCard');
     const fileList = document.getElementById('fileList');
     const quickSavedBadge = document.getElementById('quickSavedBadge');
     const downloadAllBtn = document.getElementById('downloadAllBtn');
+
+    const renamePrefix = document.getElementById('renamePrefix');
+    const renameStart = document.getElementById('renameStart');
+    const renamePreview = document.getElementById('renamePreview');
 
     const statAdded = document.getElementById('statAdded');
     const statDone = document.getElementById('statDone');
@@ -883,6 +1061,46 @@
       if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
       return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
     }
+
+    // 计算最终导出文件名（支持批量重命名）
+    function getExportFilename(item, index) {
+      const extMap = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp' };
+      const mime = selectedFormat === 'original' ? item.file.type : selectedFormat;
+      const ext = extMap[mime] || '.png';
+
+      const prefix = renamePrefix.value.trim();
+      if (!prefix) {
+        const baseName = item.file.name.replace(/\.[^/.]+$/, '');
+        return baseName + ext;
+      }
+
+      const start = Math.max(1, parseInt(renameStart.value, 10) || 1);
+      const num = start + index;
+      const padLen = Math.max(2, String(start + items.length - 1).length);
+      const seq = String(num).padStart(padLen, '0');
+      return `${prefix}_${seq}${ext}`;
+    }
+
+    function updateRenamePreviewAndLinks() {
+      const prefix = renamePrefix.value.trim();
+      if (!prefix) {
+        renamePreview.innerHTML = '不填前缀则保留原始文件名';
+      } else {
+        const sample = items.length > 0 ? getExportFilename(items[0], 0) : `${prefix}_01.png`;
+        renamePreview.innerHTML = `导出预览：<strong>${sample}</strong>`;
+      }
+
+      // 同步更新列表每一行的下载链接文件名
+      items.forEach((item, idx) => {
+        if (item.status === 'done') {
+          const dlLink = document.querySelector(`#row-${item.id} a.download`);
+          if (dlLink) dlLink.setAttribute('download', getExportFilename(item, idx));
+        }
+      });
+    }
+
+    renamePrefix.addEventListener('input', updateRenamePreviewAndLinks);
+    renameStart.addEventListener('input', updateRenamePreviewAndLinks);
 
     // 拖拽、点击与 Ctrl+V 粘贴上传
     dropZone.addEventListener('click', () => fileInput.click());
@@ -921,9 +1139,12 @@
           id: Math.random().toString(36).slice(2, 10),
           file,
           origUrl: URL.createObjectURL(file),
+          origW: 0,
+          origH: 0,
+          outW: 0,
+          outH: 0,
           compBlob: null,
           compUrl: null,
-          outputName: file.name,
           status: 'pending'
         });
         addedAny = true;
@@ -932,8 +1153,9 @@
       if (!addedAny) return;
       syncLayout();
       renderList();
+      updateRenamePreviewAndLinks();
       updateStats();
-      runAutoCompress(false); // 拖入即自动开始压缩
+      runAutoCompress(false);
     }
 
     // 质量滑块调节（松手自动重算）
@@ -960,52 +1182,96 @@
       document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       selectedFormat = btn.dataset.format;
+      updateRenamePreviewAndLinks();
       if (items.length > 0) runAutoCompress(true);
     });
 
-    function loadImageToCanvas(file) {
+    // 尺寸限制切换（预设胶囊 + 自定义输入框）
+    sizeOptions.addEventListener('click', (e) => {
+      const btn = e.target.closest('.size-btn');
+      if (!btn) return;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      customWidthWrap.classList.remove('active');
+      customWidthInput.value = '';
+      btn.classList.add('active');
+
+      const newW = parseInt(btn.dataset.width, 10) || 0;
+      if (newW !== maxWidthLimit) {
+        maxWidthLimit = newW;
+        if (items.length > 0) runAutoCompress(true);
+      }
+    });
+
+    customWidthInput.addEventListener('input', () => {
+      const val = parseInt(customWidthInput.value, 10);
+      if (val && val >= 50) {
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        customWidthWrap.classList.add('active');
+        maxWidthLimit = val;
+      }
+    });
+
+    customWidthInput.addEventListener('change', () => {
+      if (items.length > 0) runAutoCompress(true);
+    });
+
+    // 加载图片并按最大宽度等比缩放绘制到 Canvas
+    function loadAndResizeCanvas(file, maxW) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         const url = URL.createObjectURL(file);
         img.onload = () => {
+          const origW = img.naturalWidth;
+          const origH = img.naturalHeight;
+          let targetW = origW;
+          let targetH = origH;
+
+          // 仅对宽度超过 maxW 的大图等比缩小，小图保持原尺寸不拉伸
+          if (maxW > 0 && origW > maxW) {
+            targetW = maxW;
+            targetH = Math.max(1, Math.round((origH * maxW) / origW));
+          }
+
           const canvas = document.createElement('canvas');
-          canvas.width = img.naturalWidth;
-          canvas.height = img.naturalHeight;
+          canvas.width = targetW;
+          canvas.height = targetH;
           const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
           URL.revokeObjectURL(url);
-          resolve({ canvas, ctx, width: img.naturalWidth, height: img.naturalHeight });
+          resolve({ canvas, ctx, origW, origH, outW: targetW, outH: targetH });
         };
         img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
         img.src = url;
       });
     }
 
-    async function compressSingleFile(file, qualityPercent, targetFormat) {
+    async function compressSingleFile(file, qualityPercent, targetFormat, maxW) {
       const mime = targetFormat === 'original' ? file.type : targetFormat;
-      const { canvas, ctx, width, height } = await loadImageToCanvas(file);
+      const { canvas, ctx, origW, origH, outW, outH } = await loadAndResizeCanvas(file, maxW);
       let outBlob;
 
       if (mime === 'image/png') {
-        const rgbaBuffer = ctx.getImageData(0, 0, width, height).data.buffer;
+        const rgbaBuffer = ctx.getImageData(0, 0, outW, outH).data.buffer;
         let cnum = 256;
         if (qualityPercent >= 100) cnum = 0;
         else if (qualityPercent >= 70) cnum = 256;
         else cnum = Math.max(64, Math.round((qualityPercent / 70) * 240));
 
-        const pngArrayBuffer = UPNG.encode([rgbaBuffer], width, height, cnum);
+        const pngArrayBuffer = UPNG.encode([rgbaBuffer], outW, outH, cnum);
         outBlob = new Blob([pngArrayBuffer], { type: 'image/png' });
       } else {
         outBlob = await new Promise((resolve) => canvas.toBlob(resolve, mime, qualityPercent / 100));
       }
 
-      if (mime === file.type && outBlob.size >= file.size) {
+      // 若格式未变且未缩放，但压缩后体积反而变大，则保留原文件
+      if (mime === file.type && outW === origW && outBlob.size >= file.size) {
         outBlob = file;
       }
 
-      const extMap = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp' };
-      const baseName = file.name.replace(/\.[^/.]+$/, '');
-      return { blob: outBlob, outName: baseName + (extMap[mime] || '.png') };
+      return { blob: outBlob, origW, origH, outW, outH };
     }
 
     async function runAutoCompress(recomputeAll) {
@@ -1026,23 +1292,26 @@
         if (item.status === 'done') continue;
 
         item.status = 'processing';
-        renderItemRow(item);
+        renderItemRow(item, i);
         await new Promise(r => setTimeout(r, 16));
 
         try {
-          const { blob, outName } = await compressSingleFile(item.file, quality, selectedFormat);
+          const res = await compressSingleFile(item.file, quality, selectedFormat, maxWidthLimit);
           if (token !== batchToken) return;
           if (item.compUrl) URL.revokeObjectURL(item.compUrl);
-          item.compBlob = blob;
-          item.compUrl = URL.createObjectURL(blob);
-          item.outputName = outName;
+          item.compBlob = res.blob;
+          item.compUrl = URL.createObjectURL(res.blob);
+          item.origW = res.origW;
+          item.origH = res.origH;
+          item.outW = res.outW;
+          item.outH = res.outH;
           item.status = 'done';
         } catch (err) {
           console.error(err);
           item.status = 'error';
         }
 
-        renderItemRow(item);
+        renderItemRow(item, i);
         updateStats();
       }
     }
@@ -1056,6 +1325,7 @@
       if (removed.compUrl) URL.revokeObjectURL(removed.compUrl);
       syncLayout();
       renderList();
+      updateRenamePreviewAndLinks();
       updateStats();
     };
 
@@ -1071,6 +1341,7 @@
       progressFill.style.width = '0%';
       syncLayout();
       renderList();
+      updateRenamePreviewAndLinks();
       updateStats();
     });
 
@@ -1085,12 +1356,14 @@
       const zip = new JSZip();
       const usedNames = new Set();
 
-      doneItems.forEach((item) => {
-        let name = item.outputName;
+      items.forEach((item, idx) => {
+        if (item.status !== 'done' || !item.compBlob) return;
+        const baseTargetName = getExportFilename(item, idx);
+        let name = baseTargetName;
         let counter = 1;
         while (usedNames.has(name)) {
-          const dotIdx = item.outputName.lastIndexOf('.');
-          name = item.outputName.slice(0, dotIdx) + `_${counter}` + item.outputName.slice(dotIdx);
+          const dotIdx = baseTargetName.lastIndexOf('.');
+          name = baseTargetName.slice(0, dotIdx) + `_${counter}` + baseTargetName.slice(dotIdx);
           counter++;
         }
         usedNames.add(name);
@@ -1100,7 +1373,8 @@
       const content = await zip.generateAsync({ type: 'blob' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(content);
-      link.download = `Beauty压缩宝_${doneItems.length}张图片.zip`;
+      const prefix = renamePrefix.value.trim();
+      link.download = prefix ? `${prefix}_${doneItems.length}张.zip` : `Beauty压缩宝_${doneItems.length}张图片.zip`;
       link.click();
       URL.revokeObjectURL(link.href);
 
@@ -1108,7 +1382,6 @@
       downloadAllBtn.textContent = '📦 下载全部（ZIP 压缩包）';
     });
 
-    // 控制区域 1 收起与区域 2 显现
     function syncLayout() {
       if (items.length === 0) {
         dropZone.classList.remove('compact');
@@ -1127,16 +1400,16 @@
 
     function renderList() {
       fileList.innerHTML = '';
-      items.forEach(item => {
+      items.forEach((item, idx) => {
         const div = document.createElement('div');
         div.className = 'file-item';
         div.id = 'row-' + item.id;
         fileList.appendChild(div);
-        renderItemRow(item);
+        renderItemRow(item, idx);
       });
     }
 
-    function renderItemRow(item) {
+    function renderItemRow(item, idx) {
       const row = document.getElementById('row-' + item.id);
       if (!row) return;
 
@@ -1146,19 +1419,25 @@
       if (item.status === 'pending') {
         sizeHtml += `<span class="status-tag">排队中</span>`;
       } else if (item.status === 'processing') {
-        sizeHtml += `<span class="status-tag processing">正在量化压缩...</span>`;
+        sizeHtml += `<span class="status-tag processing">正在处理...</span>`;
       } else if (item.status === 'error') {
-        sizeHtml += `<span style="color:var(--danger)">压缩失败</span>`;
+        sizeHtml += `<span style="color:var(--danger)">处理失败</span>`;
       } else if (item.status === 'done') {
         const saved = item.file.size - item.compBlob.size;
         const ratio = item.file.size > 0 ? Math.max(0, Math.round((saved / item.file.size) * 100)) : 0;
+        const dimText = (item.origW !== item.outW)
+          ? `${item.origW}×${item.origH} → ${item.outW}×${item.outH}`
+          : `${item.origW}×${item.origH}`;
+        const dlName = getExportFilename(item, idx);
+
         sizeHtml += `
           <span>→ 压缩后: <strong>${formatBytes(item.compBlob.size)}</strong></span>
           <span class="ratio-tag">-${ratio}%</span>
+          <span class="dim-tag">${dimText}</span>
         `;
         actionsHtml = `
           <button type="button" class="btn-sm" onclick="openCompare('${item.id}')">🔍 对比</button>
-          <a class="btn-sm download" href="${item.compUrl}" download="${item.outputName}">⬇️ 下载</a>
+          <a class="btn-sm download" href="${item.compUrl}" download="${dlName}">⬇️ 下载</a>
           <button type="button" class="btn-sm remove" onclick="removeOne('${item.id}')" title="移除">✕</button>
         `;
       }
@@ -1195,7 +1474,7 @@
       progressFill.style.width = pct + '%';
       progressText.textContent = doneItems.length === added && added > 0
         ? `全部处理完成 (${doneItems.length}/${added})`
-        : `正在自动压缩... (${doneItems.length}/${added})`;
+        : `正在自动处理... (${doneItems.length}/${added})`;
 
       downloadAllBtn.disabled = doneItems.length === 0;
     }
@@ -1223,8 +1502,8 @@
       modalFileName.textContent = item.file.name;
       compareBeforeImg.src = item.origUrl;
       compareAfterImg.src = item.compUrl;
-      badgeBefore.textContent = `原图：${formatBytes(item.file.size)}`;
-      badgeAfter.textContent = `压缩后：${formatBytes(item.compBlob.size)} (-${ratio}%)`;
+      badgeBefore.textContent = `原图 (${item.origW}×${item.origH})：${formatBytes(item.file.size)}`;
+      badgeAfter.textContent = `压缩后 (${item.outW}×${item.outH})：${formatBytes(item.compBlob.size)} (-${ratio}%)`;
       modalRatioInfo.textContent = `节省体积：${formatBytes(Math.max(0, saved))}（压缩率 ${ratio}%）`;
 
       setZoomLevel(1);
